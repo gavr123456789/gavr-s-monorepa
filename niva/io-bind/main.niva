@@ -1,0 +1,39 @@
+String readFile -> String =
+    Bind emit: "(slurp $0)"
+
+String writeTo(fileName): String -> Unit =
+    Bind emit: "(do (spit $1 $0) nil)"
+
+
+String walkDir -> List(String) =
+    Bind emit: """(->> (file-seq (clojure.java.io/file $0))
+                     (drop 1)
+                     (mapv #(.getPath ^java.io.File %)))"""
+
+String getParent -> String? =
+    Bind emit: """(some-> (clojure.java.io/file $0)
+                        (.getParentFile)
+                        (.getPath))"""
+
+List(String) runProgram -> Int =
+    Bind emit: """(let [process# (-> (ProcessBuilder. ^java.util.List $0)
+                                   (.inheritIO)
+                                   (.start))]
+                  (.waitFor process#))"""
+
+
+List(String) runProgramFromPath(path): String -> Int =
+    Bind emit: """(let [builder (ProcessBuilder. ^java.util.List $0)
+                        ignored-directory (.directory builder (java.io.File. $1))
+                        ignored-io (.inheritIO builder)
+                        process (.start builder)]
+                    (.waitFor process))"""
+
+List(T) firstThree = {(this at: 0) (this at: 1) (this at: 2)}
+
+{"ls" "-a"} runProgram
+{"ls" "-a"} runProgramFromPath: "../read-file"
+"." getParent echo
+"." walkDir firstThree echo
+"hi!" writeTo: "sas.txt"
+"sas.txt" readFile echo

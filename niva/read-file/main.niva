@@ -1,0 +1,17 @@
+String readFile -> String = Bind emit: "(slurp $0)"
+
+String process = [
+  // read
+  // split
+  // get average
+
+  content = this readFile
+  content echo
+  nums = content split: "\n",
+          filter: [it count != 0],
+          map: [ pairs = it split: " "
+                 pairs at: 1, toInt]
+  nums inject: 0 into: [a  b -> a + b], / nums count, echo
+]
+
+"file.txt" process

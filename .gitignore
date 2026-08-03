@@ -1,0 +1,83 @@
+# OS files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# IDEs and Editors
+.idea/
+.vscode/
+.calva/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+.factorypath
+*.iml
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+captures/
+
+# LSP and Tooling
+.lsp/
+.clj-kondo/
+.cpcache/
+.tool-versions
+.direnv/
+.nrepl-history
+.nrepl-port
+.rebel_readline_history
+.portal/
+.socket-repl-port
+.java-version
+.eastwood/
+
+# General Build Artifacts and Binaries
+bin/
+build/
+target/
+out/
+dist/
+obj/
+classes/
+checkouts/
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.a
+*.out
+*.app
+*.bin
+
+# Java / Kotlin / JVM
+*.class
+*.jar
+*.war
+*.ear
+.gradle/
+.kotlin/
+.incremental/
+.externalNativeBuild/
+.cxx/
+local.properties
+build.log
+*.log
+
+# Clojure
+pom.xml
+pom.xml.asc
+
+# Node / JS
+node_modules/
+
+# Niva
+.niva_clj/
+main.jar
+
+# Misc
+.output.txt

@@ -1,0 +1,42 @@
+type Recipe
+  flour: Int
+  sugar: Int
+  baking-soda: Double
+  water: Int
+  eggs: Int
+  vanilla-extract: Double
+
+Recipe
+  flour: 1
+  sugar: 1
+  baking-soda: 0.5
+  water: 2
+  eggs: 2
+  vanilla-extract: 0.5,
+  make echo
+
+Recipe make = [
+  #{"dry" {flour sugar water} }
+]
+
+// idea - whileTrue: that returns Should continue: true value: T, in the loop
+
+//T? unpaccc = [this echo]
+
+//x::Int? = null
+//x unpaccc
+
+
+//l = {1 2 3}
+//l + {4}, echo
+//l
+//l map: [it toString], filter: [it != "2"], forEach: [it echonl]
+//"" echo
+//l shuffled echo
+
+//x = 1700
+//| x < 42
+//| true => "Sas" echo
+//| false => "qwe" echo
+//x < 42 ifTrue: ["sas" echo]
+//       ifFalse: ["qwf" echo]

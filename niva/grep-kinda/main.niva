@@ -1,0 +1,3 @@
+Unit get-args -> List(String) = Bind emit: "*command-line-args*"
+
+() get-args echo
