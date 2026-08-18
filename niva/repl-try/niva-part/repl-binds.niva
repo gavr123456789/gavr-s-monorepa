@@ -1,0 +1,48 @@
+type ReplIO
+
+constructor ReplIO readLine -> String =
+  Bind emit: """(or (read-line) ":quit")"""
+
+constructor ReplIO currentDir -> String =
+  Bind emit: """(System/getProperty "user.dir")"""
+
+String printPrompt -> Unit =
+  Bind emit: "(do (print $0) (flush) nil)"
+
+String ensureDirectory -> Unit =
+  Bind emit: "(do (.mkdirs (java.io.File. $0)) nil)"
+
+String readFileUnsafe -> String =
+  Bind emit: "(slurp $0)"
+
+// Receiver is the absolute compiler JAR path, argument is the scratch project.
+// ProcessBuilder keeps this bind portable between BB and full JVM Clojure.
+String compileNivaReplAt(projectDir): String startLine: Int -> String =
+  Bind emit: """
+    (let [generated-file (java.io.File. $1 ".niva_clj/main.clj")
+          _ (.delete generated-file)
+          pb (ProcessBuilder.
+               ^java.util.List
+               ["java" "-jar" $0
+                "build" "main.niva" "--backend" "clojure" "--repl"
+                "--repl-line" (str $2)])
+          _ (.directory pb (java.io.File. $1))
+          _ (.redirectErrorStream pb true)
+          process (.start pb)
+          output (slurp (.getInputStream process))
+          exit (.waitFor process)]
+      (if (and (zero? exit) (.isFile generated-file))
+        ""
+        (if (seq output)
+          output
+          (str "Niva compilation failed (exit " exit ")"))))
+  """
+
+// Keep target-side failures inside the host REPL instead of terminating it.
+String evalClojure -> String =
+  Bind emit: """
+    (try
+      (str "=> " (pr-str (load-string $0)))
+      (catch Throwable e
+        (str "Clojure eval error: " (.getMessage e))))
+  """

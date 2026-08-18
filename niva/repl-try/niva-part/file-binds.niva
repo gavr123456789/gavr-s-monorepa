@@ -1,0 +1,7 @@
+String readFile -> String!Error =
+    Bind emit: "(slurp $0)"
+
+String writeTo(fileName): String -> Unit =
+    Bind emit: "(do (spit $1 $0) nil)"
+
+T prn -> Unit = Bind emit: "(prn $0)"

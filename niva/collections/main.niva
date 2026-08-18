@@ -13,11 +13,25 @@ Recipe
   water: 2
   eggs: 2
   vanilla-extract: 0.5,
-  make echo
+  make
 
 Recipe make = [
   #{"dry" {flour sugar water} }
 ]
+
+type Person name: String wallet: Wallet
+type Wallet money: Money
+type Money value: Int
+x = Person name: "abc" wallet: (Wallet money: (Money value: 42))
+y1 = x wallet: (x wallet money: (x wallet money value: 14)), echo
+// VS
+y2 = x wallet money value <- 15
+
+y1 wallet money value echo
+y2 wallet money value echo
+
+
+
 
 // idea - whileTrue: that returns Should continue: true value: T, in the loop
 

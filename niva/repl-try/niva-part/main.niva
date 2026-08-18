@@ -1,0 +1,51 @@
+type NivaRepl
+
+NivaRepl run -> Unit = [
+  root = ReplIO currentDir
+  compilerJar = root + "/main.jar"
+  scratchDir = root + "/.niva-repl-work"
+  sourceFile = scratchDir + "/main.niva"
+  generatedFile = scratchDir + "/.niva_clj/main.clj"
+  stringBindFile = scratchDir + "/clojure.string.bind.niva"
+  fileBindFile = scratchDir + "/file-binds.niva"
+
+  scratchDir ensureDirectory
+  (root + "/clojure.string.bind.niva") readFileUnsafe writeTo: stringBindFile
+  (root + "/file-binds.niva") readFileUnsafe writeTo: fileBindFile
+
+  "Niva -> Clojure REPL. Enter one expression per line; :quit exits." echo
+  mut running = true
+  mut committedSource = ""
+  mut nextLine = 1
+  [running] whileTrue: [
+    "niva> " printPrompt
+    line = ReplIO readLine
+    line == ":quit"
+      ifTrue: [running <- false]
+      ifFalse: [
+        candidateSource = committedSource == ""
+          ifTrue: [line]
+          ifFalse: [committedSource + "\n" + line]
+        candidateSource writeTo: sourceFile
+        diagnostic = compilerJar compileNivaReplAt: scratchDir startLine: nextLine
+        diagnostic == ""
+          ifTrue: [
+            clojure = generatedFile readFileUnsafe
+            evalResult = clojure evalClojure
+            evalResult echo
+            (evalResult contains: "Clojure eval error:") ifFalse: [
+              committedSource <- candidateSource
+              nextLine <- nextLine + 1
+            ]
+            ()
+          ]
+          ifFalse: [
+            diagnostic echo
+            ()
+          ]
+      ]
+  ]
+  ()
+]
+
+NivaRepl new run

@@ -1,0 +1,29 @@
+//String readFile -> String =
+//    Bind emit: "(slurp $0)"
+
+//List(T) parallelMap(transform): [T -> R] -> List(R) =
+//    Bind emit: """(into [] (pmap $1 $0))"""
+
+//List(T) parallelForEach(action): [T -> Unit] -> Unit =
+//    Bind emit: """(dorun (pmap $1 $0))"""
+
+//// some prints experiment
+//T p -> Unit = Bind emit: "(prn $0)"
+//T lock-p -> Unit =
+//    Bind emit: "(locking System/out (prn $0))"
+
+//files = {"numbers.csv" "numbers2.csv"  "numbers3.csv"}
+
+//counts = files parallelMap: [path ->
+//    path readFile count]
+
+//counts forEach: [count ->
+//    count p]
+
+
+Int repeat: [ -> ] = [
+  1..this forEach: [repeat do]
+]
+2 + 3 repeat: [
+  "hello" echo
+]

@@ -29,11 +29,37 @@ List(String) runProgramFromPath(path): String -> Int =
                         process (.start builder)]
                     (.waitFor process))"""
 
-List(T) firstThree = {(this at: 0) (this at: 1) (this at: 2)}
 
-{"ls" "-a"} runProgram
-{"ls" "-a"} runProgramFromPath: "../read-file"
-"." getParent echo
-"." walkDir firstThree echo
-"hi!" writeTo: "sas.txt"
-"sas.txt" readFile echo
+//List(T) firstThree = {(this at: 0) (this at: 1) (this at: 2)}
+
+//{"ls" "-a"} runProgram
+//{"ls" "-a"} runProgramFromPath: "../read-file"
+//"." getParent echo
+//"." walkDir firstThree echo
+//"hi!" writeTo: "sas.txt"
+//"sas.txt" readFile echo
+
+T prn -> Unit = Bind emit: "(prn $0)"
+
+
+type Person wallet: Wallet name: String
+type Wallet money: Money
+type Money value: Int currency: String
+
+
+
+x = Person wallet: (Wallet money: (Money value: 100 currency: "$"))
+           name: "Alice"
+
+Person setMoney: Int = [
+  this wallet: (wallet money: (wallet money value: setMoney))
+]
+
+sas = x wallet: (x wallet money: (x wallet money value: 123))
+sus = x setMoney: 321
+sas prn
+sus prn
+
+//y = x wallet: new-wallet
+
+//y prn

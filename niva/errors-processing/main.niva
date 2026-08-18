@@ -1,0 +1,20 @@
+type Sas value: Int
+errordomain MyErrors = Error1 code: Int | Error2 code2: String
+
+Sas can-be-error =
+  | value
+  | 42 => Error1 code: 42, throw
+  | 31 => Error2 code2: "31!!!", throw
+  |=> 42
+
+
+| Sas value: 42, can-be-error
+| Error2 => it code2 prn
+| Error1 => it code prn
+|=> "no errors! " + it toString, prn
+
+
+Any prn = [
+  this echo
+  ()
+]

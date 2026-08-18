@@ -1,0 +1,1 @@
+String upperCase -> String = Bind emit: "(clojure.string/upper-case $0)"
