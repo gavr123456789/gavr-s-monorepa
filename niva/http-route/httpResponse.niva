@@ -1,0 +1,1 @@
+type HttpResponse response: Int headers: Map(String, String) body: String

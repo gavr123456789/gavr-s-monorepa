@@ -1,0 +1,33 @@
+type SqlExecution
+
+static SqlExecution
+  executeIn: String
+  sql: String
+  params: List(Any)
+  -> SqlExecution =
+  Bind emit: """
+    ((requiring-resolve 'pod.babashka.go-sqlite3/execute!)
+      $0
+      (into [$1] $2))
+  """
+
+//type SqlValue
+
+
+static List(Map(String, Any))
+  query: String
+  sql: String
+  params: List(Any)
+  -> List(Map(String, Any)) =
+  Bind emit: """
+    (mapv
+      (fn [row]
+        (into {}
+          (map
+            (fn [[key value]]
+              [(name key) value])
+            row)))
+      ((requiring-resolve 'pod.babashka.go-sqlite3/query)
+        $0
+        (into [$1] $2)))
+  """

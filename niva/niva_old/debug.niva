@@ -1,0 +1,26 @@
+/// `x debug` will print "x = 42"
+T debug -> T = [
+  receiver = Compiler getName: 0
+  codePlace = Compiler getPlace
+
+  codePlace  + " $receiver = $this", echo
+  ^ this
+]
+
+T log -> T = [
+  codePlace = Compiler getPlace
+  codePlace  + " " + this, echo
+  ^ this
+]
+
+type Assert
+
+/// prints both expressions and values
+constructor Assert that: Any? equals: Any? -> Unit = [
+  a = Compiler getName: 1
+  b = Compiler getName: 2
+  codePlace = Compiler getPlace
+  that != equals ifTrue: [
+    Error throwWithMessage: "$codePlace Assertion failed: ($a != $b) \n\n$that\n\n----!=----\n\n$equals\n", orPANIC
+  ]
+]

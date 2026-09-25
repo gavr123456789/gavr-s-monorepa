@@ -1,0 +1,16 @@
+//0..1000 forEach: [
+//  it label echo
+//  1 waitSec
+//]
+
+
+
+mut x = 42
+x echo
+x <- 32
+x echo
+//0..1000 forEach: [
+//  it echo
+//  x echo
+//  1 waitSec
+//]

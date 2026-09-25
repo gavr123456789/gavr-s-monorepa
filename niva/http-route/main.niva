@@ -1,0 +1,47 @@
+
+handler = [method: String, uri: String, params: Map(String, String), body: String ->
+  notFound = HttpResponse response: 404
+                          headers: #{"Content-Type" "text/plain; charset=utf-8"}
+                          body: "Not found"
+
+  | method
+  | "get" => [
+      | uri
+      | "/hello" => [
+          "hello route test" echo
+          HttpResponse response: 200
+                       headers: #{"Content-Type" "text/plain; charset=utf-8"}
+                       body: "Hello from niva!"
+        ]
+      | "/users" => [
+          HttpResponse response: 200
+                       headers: #{"Content-Type" "text/plain; charset=utf-8"}
+                       body: (params at: "id", try)
+        ]
+      |=> notFound
+    ]
+  | "post" => [
+      | uri
+      | "/echo" => [
+          HttpResponse response: 200
+            headers: #{"Content-Type" "text/plain; charset=utf-8"}
+            body: body
+        ]
+      |=> notFound
+    ]
+  |=> notFound
+]
+
+Unit runServer: 3000 handler: handler
+"started" echo
+
+//pathToDb = "/Users/gavriil.maksyutenko/Documents/Fun/1_Projects/gavr-s-monorepa/Kotlin/peekt/data/testdb.mv.db"
+//selectAllSql = """
+//              select *
+//              from NOTES;
+//              """
+
+//SqlExecution
+//  executeIn: pathToDb
+//  sql: selectAllSql
+//  params: {}

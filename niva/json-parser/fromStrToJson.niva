@@ -1,0 +1,103 @@
+type JsonParser
+    input: String
+    pos: Int
+
+JsonParser peek -> Char = input at: pos
+mut JsonParser advance = pos <- pos inc
+
+mut JsonParser skipWhitespace = [
+    [(pos < input count) &&
+    (input at: pos, isWhitespace)]
+        whileTrue: [ pos <- pos inc ]
+]
+
+mut JsonParser consume: expected::Char =
+    this peek == expected
+        ifTrue: [ this advance ]
+        ifFalse: [ ("Expected " + expected toString) echo ]
+
+mut JsonParser parseLiteral -> String = [
+    start = pos
+    [ (pos < input count) && (" ,]}" contains: (input at: pos, toString), not) ]
+        whileTrue: [ pos <- pos inc ]
+    ^ input substringFrom: start to: pos
+]
+
+mut JsonParser parseValue -> JsonValue = [
+    this skipWhitespace
+    c = this peek
+
+    res = | c
+    | '{' => this parseObject
+    | '[' => this parseArray
+    | '"' => JString value: this parseString
+    | 't' => [
+        this parseLiteral
+        JBool value: true
+    ]
+    | 'f' => [
+        this parseLiteral
+        JBool value: false
+    ]
+    | 'n' => [
+        this parseLiteral
+        JNull new
+    ]
+    |=> JNumber value: this parseLiteral toDouble
+
+    this skipWhitespace
+    ^ res
+]
+
+mut JsonParser parseString -> String = [
+    this consume: '"'
+    sb = StringBuilder new
+    [ (pos < input count) && (this peek != '"') ] whileTrue: [
+        c = this peek
+        this advance
+        sb append: c toString
+
+        c == '\\' ifTrue: [
+            pos < input count ifTrue: [
+                sb append: this peek toString
+                this advance
+            ]
+        ]
+    ]
+    this consume: '"'
+    ^ sb toString unescape
+]
+
+mut JsonParser parseArray -> JArray = [
+    this consume: '['
+    list::mut List(JsonValue) = {}
+    [ this peek != ']' ] whileTrue: [
+        list add: this parseValue
+        this skipWhitespace
+        this peek == ',' ifTrue: [ this consume: ',' ]
+    ]
+    this consume: ']'
+    ^ JArray list: list
+]
+
+mut JsonParser parseObject -> JObject = [
+    this consume: '{'
+    map::mut Map(String, JsonValue) = #{}
+    [ this peek != '}' ] whileTrue: [
+        this skipWhitespace
+        key = this parseString
+        this skipWhitespace
+        this consume: ':'
+        map at: key put: this parseValue
+        this skipWhitespace
+        this peek == ',' ifTrue: [ this consume: ',' ]
+    ]
+    this consume: '}'
+    ^ JObject map: map
+]
+
+// simple way to get json from str
+String toJson -> JsonValue = [
+  parser::mut JsonParser = JsonParser input: this pos: 0
+  ^ parser parseValue
+]

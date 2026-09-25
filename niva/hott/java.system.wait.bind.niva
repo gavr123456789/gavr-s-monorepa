@@ -1,0 +1,2 @@
+Int waitMs -> Unit = Bind emit: "(Thread/sleep $0)"
+Int waitSec -> Unit = Bind emit: "(Thread/sleep (* 1000 $0))"

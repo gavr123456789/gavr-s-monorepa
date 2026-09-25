@@ -1,0 +1,24 @@
+
+String readFile -> String!Error =
+    Bind emit: "(slurp $0)"
+
+static Unit runServer: Int handler: [String, String, Map(String, String), String -> HttpResponse] -> Unit =
+  Bind emit: """
+    ((requiring-resolve 'org.httpkit.server/run-server)
+      (fn [request]
+        ($1
+          (name (get request :request-method))
+          (get request :uri)
+          (into {}
+            (map
+              (fn [part]
+                (let [pair (.split part "=" 2)]
+                  [(java.net.URLDecoder/decode (aget pair 0) "UTF-8")
+                   (java.net.URLDecoder/decode (if (> (alength pair) 1)
+                                                 (aget pair 1)
+                                                 "")
+                                              "UTF-8")]))
+              (.split (or (get request :query-string) "") "&")))
+          (if-let [body (get request :body)] (slurp body) "")))
+      {:port $0})
+  """

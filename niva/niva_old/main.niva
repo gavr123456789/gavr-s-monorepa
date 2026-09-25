@@ -1,0 +1,29 @@
+type Person
+  x: Int
+  y: String
+
+//union Shape name: Int =
+//| Rect x: Int
+//| Circle r: Int
+
+//Shape qwf =
+//  | this
+//  | Rect => []
+//  | Circle => []
+
+Person qwf = 1313
+
+q = Person x: 123 y: "name"
+q qwf
+
+
+mut x = 10
+[x > 0] whileTrue: [
+  x echo
+  x <- x dec
+]
+
+type Person2
+
+Int foo: Int = 1 + 1
+1 foo: 42, debug

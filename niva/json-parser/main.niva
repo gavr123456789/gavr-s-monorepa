@@ -1,4 +1,10 @@
 
 
-//text = "sas.txt" readFile
-//text + " new text!!!", echo
+text = "sas.txt" readFile! try
+
+//list = JArray list: {jsonNum jsonNum jsonStr jObject}
+//jsonStr = JString value: "t'e'x't"
+
+jsonNum = JNumber value: 5.0
+jObject = JObject map: #{"a\ng'e" jsonNum}
+jObject objectToJson echo

@@ -1,0 +1,24 @@
+
+List(Double) calculate_average -> Double! = 
+   this count == 0 
+      ifTrue:  [Error throwWithMsg: "No temperature data"]
+      ifFalse: [
+         this inject: 0.0 into: [acc, next -> acc + next], 
+         / this count toDouble
+      ]
+
+
+temps::List(Double) = {20.5 22.3 19.8 25.1}
+| temps calculate_average
+| Error => it echo 
+|=> [ 
+   it echo
+   // | true 
+   // | it > 25.0 => "Status: Hot week" echo
+   // | it > 20.0 => "Status: Comfortable week" echo
+   // |=> "Status: Cool week" echo
+]
+
+
+
+// "recorded " + temps calculate_average toString + " temperatures", echo 
